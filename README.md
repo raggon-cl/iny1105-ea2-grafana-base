@@ -7,26 +7,33 @@ DuocUC · Escuela de Informática y Telecomunicaciones · 2026/1
 
 ## Instrucciones
 
-### 1. Crea tu rama de trabajo
+### 1. Crea tu propio repositorio desde este template
 
-Clona este repositorio y crea una rama con tu nombre antes de escribir cualquier código:
+1. Haz clic en el botón **"Use this template"** → **"Create a new repository"**
+2. En el campo **Repository name** escribe: `iny1105-ea2-grafana-nombre-apellido` (usa tu nombre real)
+3. Selecciona **Private**
+4. Haz clic en **"Create repository"**
 
-```bash
-git clone https://github.com/raggon-cl/iny1105-ea2-grafana-base.git
-cd iny1105-ea2-grafana-base
-git checkout -b nombre-apellido
-```
-
-> **Importante:** todo tu trabajo debe quedar en tu rama. No hagas commits directamente en `main`.
+> **Importante:** El repositorio debe quedar en **tu cuenta personal** de GitHub, no en la cuenta del curso.  
+> El nombre debe seguir el formato `iny1105-ea2-grafana-nombre-apellido` exactamente.
 
 ---
 
-### 2. Estructura del proyecto
+### 2. Clona tu repositorio y comienza a trabajar
+
+```bash
+git clone https://github.com/tu-usuario/iny1105-ea2-grafana-nombre-apellido.git
+cd iny1105-ea2-grafana-nombre-apellido
+```
+
+---
+
+### 3. Estructura del proyecto
 
 Este repositorio ya contiene la estructura base. Tu tarea es completar los archivos marcados con `# TODO`:
 
 ```
-actividad-ea2-grafana/
+iny1105-ea2-grafana-nombre-apellido/
 ├── Dockerfile            ← completar: LABEL y VOLUME
 ├── docker-compose.yml    ← completar: Named Volume, Bind Mount y variable de entorno
 ├── .dockerignore         ← ya configurado
@@ -37,7 +44,7 @@ actividad-ea2-grafana/
 
 ---
 
-### 3. Flujo de trabajo
+### 4. Flujo de trabajo
 
 ```
 [1] Completar Dockerfile y docker-compose.yml
@@ -48,12 +55,12 @@ actividad-ea2-grafana/
         ↓
 [4] Desplegar en AWS ECS Fargate
         ↓
-[5] Hacer push de tu rama a GitHub con las evidencias
+[5] Hacer push de tus cambios a GitHub con las evidencias
 ```
 
 ---
 
-### 4. Comandos de validación local
+### 5. Comandos de validación local
 
 Una vez completados los archivos, verifica que todo funciona:
 
@@ -74,7 +81,7 @@ docker compose logs -f grafana
 ls -la ./logs/
 
 # Inspeccionar el Named Volume
-docker volume inspect actividad-ea2-grafana_grafana_data
+docker volume inspect $(basename $(pwd))_grafana_data
 ```
 
 Accede a Grafana en: **http://localhost:3000**  
@@ -82,9 +89,9 @@ Usuario: `admin` · Contraseña: `clinica2026`
 
 ---
 
-### 5. Entregables
+### 6. Entregables en este repositorio
 
-Al finalizar la actividad, tu rama debe contener:
+Al finalizar, tu repositorio debe contener:
 
 | # | Archivo / evidencia | Descripción |
 |---|---|---|
@@ -93,23 +100,23 @@ Al finalizar la actividad, tu rama debe contener:
 | 3 | `evidencias/01_compose_ps.png` | Captura: `docker compose ps` con estado `running` |
 | 4 | `evidencias/02_grafana_local.png` | Captura: interfaz de Grafana en `http://localhost:3000` |
 | 5 | `evidencias/03_logs_host.png` | Captura: contenido del directorio `./logs/` |
-| 6 | `evidencias/04_ecr_imagen.png` | Captura: imagen `grafana-clinica:1.0.0` visible en la consola ECR |
+| 6 | `evidencias/04_ecr_imagen.png` | Captura: imagen visible en la consola ECR |
 | 7 | `evidencias/05_ecs_running.png` | Captura: tarea ECS en estado `RUNNING` con IP pública |
 | 8 | `evidencias/06_grafana_aws.png` | Captura: interfaz de Grafana accesible desde la IP pública de ECS |
 
-Crea el directorio `evidencias/` en tu rama y agrega las capturas antes de hacer push.
+Crea el directorio `evidencias/` en tu repositorio y agrega las capturas antes de hacer push.
 
 ---
 
-### 6. Subir tu trabajo
+### 7. Subir tu trabajo
 
 ```bash
 # Agregar todos los cambios
 git add .
 git commit -m "feat: Grafana containerizado con persistencia dual - Nombre Apellido"
 
-# Subir tu rama
-git push origin nombre-apellido
+# Subir a tu repositorio
+git push origin main
 ```
 
 ---
